@@ -8,12 +8,20 @@ int MinMaxMul(std::vector<int> data) {
     int min_idx = 1;
     int max_idx = 2;
 
-    for (; min_idx < data_sz; min_idx = min_idx * 2 + 1) {
-        ;
+    while (true) {
+        int new_min_idx = min_idx * 2 + 1;
+        if (new_min_idx >= data_sz)
+            break;
+
+        min_idx = new_min_idx;
     }
 
-    for (; max_idx < data_sz; max_idx = max_idx * 2 + 2) {
-        ;
+    while (true) {
+        int new_max_idx = max_idx * 2 + 2;
+        if (new_max_idx >= data_sz)
+            break;
+
+        max_idx = new_max_idx;
     }
 
     return data[min_idx] * data[max_idx];
